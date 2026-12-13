@@ -1,4 +1,27 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro'; import Prose from '../../components/Prose.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Prose from '../../components/Prose.astro';
+import { localePath } from '../../i18n/utils';
 ---
-<BaseLayout title="Support — AppLane" description="Setup guidance, current compatibility, and contact information for AppLane on macOS." lang="en" page="support"><Prose title="Support" eyebrow="AppLane for macOS"><p>Contact <a href="mailto:szlab.ai@outlook.com">szlab.ai@outlook.com</a>. Replies may take a few business days.</p><h2>Before you begin</h2><ol><li>Add the proxy endpoints or chain you intend to use.</li><li>Select an application and create an ordered routing rule.</li><li>Enable routing and confirm that macOS reports the Network Extension as running.</li><li>Use the Connections view to confirm the matched rule, route, destination, and traffic counters.</li></ol><p>An empty configuration intercepts nothing. A failed selected proxy closes that connection instead of silently falling back to the system route.</p><h2>Current compatibility</h2><p>AppLane targets macOS 14 and later. It supports TCP through SOCKS5, SOCKS4/4A, HTTP CONNECT, and proxy chains of up to eight hops. UDP is limited to one SOCKS5 endpoint, including a one-hop chain, and a fixed IP destination. DNS offers Automatic, System DNS, and All Through Proxy modes. The current version does not provide continuous disconnection protection after the extension stops.</p><p>A Network Extension TCP half-close limitation remains under investigation. Applications that finish sending before reading the rest of a response may not work reliably in that pattern.</p><h2>When contacting support</h2><p>Include your Mac model, macOS version, AppLane version, proxy protocol, the visible connection state, and the exact error text. Explain whether the issue affects every app or one selected app. Never email proxy passwords, Keychain contents, or an unreviewed configuration export.</p></Prose></BaseLayout>
+<BaseLayout title="Help and Support — AppLane" description="Installation, permissions, connection checks, compatibility, and support for AppLane on macOS and Windows." lang="en" page="support">
+  <Prose title="Help and Support" eyebrow="AppLane">
+    <p>New to AppLane? See the <a href={localePath('en', 'guide/')}>user guide</a>. For help, email <a href="mailto:szlab.ai@outlook.com">szlab.ai@outlook.com</a>. Replies may take a few business days.</p>
+    <h2>Installation and permissions</h2>
+    <h3>macOS 14 or later</h3>
+    <p>Install from the Mac App Store. When you first enable routing, allow AppLane to add a network configuration and enable the Network Extension. If routing fails to start, check the extension permissions in System Settings.</p>
+    <h3 id="windows">Windows 10 (1903 or later) or Windows 11 · x64</h3>
+    <p>Installing the background service and network driver requires administrator access. If the window opens but routing does not start, check that AppLaneService is running and the WinDivert driver is available. Use the full installer to repair missing components. On a managed computer, contact your administrator.</p>
+    <h2>Verify app routing</h2>
+    <ol>
+      <li>Add your own proxy server or chain in Proxies.</li>
+      <li>Select a program in Apps, assign a route, and add rules as needed. An empty configuration intercepts nothing.</li>
+      <li>Enable routing and start a new connection in the selected app. In Connections, check the rule, route, destination, and traffic counters. A successful proxy test only confirms that the proxy worked during that test.</li>
+    </ol>
+    <h2>Compatibility and troubleshooting</h2>
+    <p>Both platforms support TCP through SOCKS5, SOCKS4/4A, HTTP CONNECT, and proxy chains. UDP requires a SOCKS5 proxy that supports UDP. Apps may return to the system network if routing stops or a routing component exits. AppLane does not provide a persistent kill switch.</p>
+    <p><strong>macOS</strong> supports UDP with a single SOCKS5 endpoint, including a one-hop chain, and a fixed IP destination. A TCP half-close issue in the Network Extension remains under investigation. Apps that finish sending before reading the rest of a response may disconnect early.</p>
+    <p><strong>Windows</strong> users may need to select the executable again if an update moves it. If proxy DNS is unavailable, the system resolver may receive queries. See the <a href={localePath('en', 'privacy/')}>privacy policy</a>.</p>
+    <h2>When contacting support</h2>
+    <p>Include your operating system and version, AppLane version, proxy protocol, connection state, error message, and whether just one app is affected. On Mac, add the model. On Windows, add the system architecture and service and driver status. Redact sensitive details. Never send passwords, system credentials, or unreviewed exports, logs, or diagnostic files.</p>
+  </Prose>
+</BaseLayout>

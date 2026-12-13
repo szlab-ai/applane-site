@@ -1,0 +1,139 @@
+---
+import '../styles/landing.css';
+import type { Lang } from '../i18n/ui';
+import { localePath } from '../i18n/utils';
+import { english, routesByLanguage } from '../i18n/landing';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = (text: keyof typeof english) => lang === 'zh' ? text : english[text];
+const base = import.meta.env.BASE_URL;
+const shots = base + 'screenshots/' + lang + '/';
+const routes = routesByLanguage[lang];
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.3 12.6c0-2.1 1.7-3.6 2.6-4.2-1.4-2-3.6-2.3-4.4-2.3-1.9-.2-3.5 1.1-4.4 1.1-.9 0-2.3-1.1-3.8-1C5 6.2 2.9 7.6 1.9 9.6c-2.2 3.9-.1 9.5 2 12.4.9 1.2 1.9 2.1 3.2 1.9 1.4 0 2-.9 4-.9 1.8 0 2.4 1 4 1 1.5 0 2.5-1.2 3.3-2.4 1-1.3 1.6-2.7 1.9-3.5-1.2-.6-3-2.3-3-5.5ZM15.5 4.4C16.3 3.3 17 1.9 16.9.2c-1.5.1-3 .9-3.9 2-1 1.1-1.6 2.5-1.5 4 1.5.1 3-.7 4-1.8Z"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+<header><div class="bar">
+<a class="logo" href="#top"><img src={base + "brand/apple-touch-icon.png"} width="38" height="38" alt="">AppLane</a>
+<nav aria-label={t("主导航")}>
+<a href="#demo">{t("分流演示")}</a>
+<a href="#install">{t("安装指南")}</a>
+<a href={localePath(lang, 'guide/')}>{t("使用指南")}</a>
+<a href={localePath(lang, 'support/')}>{t("帮助与支持")}</a>
+<a href={localePath(lang, 'privacy/')}>{t("隐私政策")}</a></nav>
+<div class="languages" role="group" aria-label={t('切换语言')}>
+  <a href={localePath('en')} lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+  <span aria-hidden="true">/</span>
+  <a href={localePath('zh')} lang="zh-Hans" aria-current={lang === 'zh' ? 'page' : undefined}>{'中文'}</a>
+</div>
+<a id="get" data-short="App Store" class="action" href="https://apps.apple.com/us/app/applane/id6811481524?mt=12"><span>{t("在 Mac App Store 下载")}</span><svg width="15" height="15"><use href="#arrow"/></svg></a>
+</div></header>
+<main id="content">
+<section class="hero">
+<div class="mesh"></div><svg id="ribbon" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true"></svg>
+<h1>{t("让每个应用，")}<span>{t("走对自己的路。")}</span></h1>
+<p class="lead">{t("为不同应用选择代理、沿用系统网络或阻止连接。在看板上，一眼看清流量去向。")}</p>
+<div class="center"><div class="pills" role="group" aria-label={t("选择平台")}>
+<button data-os="mac" aria-pressed="true"><svg width="19" height="19"><use href="#apple"/></svg>macOS</button>
+<button data-os="win" aria-pressed="false"><svg width="17" height="17"><use href="#win"/></svg>Windows</button></div></div>
+<div class="showcase">
+<button class="frame" aria-label={t("放大看板截图")}>
+<img id="macShot" alt={t("macOS 看板，三款示例应用的连接和流量去向")} src={shots + "dashboard-mac.webp"} width="2680" height="1786"><img hidden id="winShot" alt={t("Windows 看板，三款示例应用的连接和流量去向")} src={shots + "dashboard-win.webp"} loading="lazy" width="2680" height="1786">
+<span class="expand"><svg width="19" height="19"><use href="#zoom"/></svg></span>
+</button><div class="caption" aria-live="polite">{t("macOS 看板 · 示例数据 · 点击放大")}</div></div></section>
+<div id="features"></div>
+<section class="section" id="demo">
+<div><div class="eyebrow">{t("分流演示")}</div>
+<h2>{t("同一台电脑，")}<br>{t("不同的网络通道。")}</h2>
+<p class="copy">{t("查资料时走代理，收消息时沿用系统网络。")}<br>{t("选一个应用，看看它的连接会去哪里。")}</p>
+<div class="picks" data-routes={JSON.stringify(routes)} role="group" aria-label={t("选择示例应用")}>
+  {routes.map(([name], index) => <button aria-pressed={index === 0}>{name}</button>)}
+</div></div>
+<div class="board" aria-live="polite"><div class="row">
+<div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 9h20M5 6h2M9 6h2"/></svg><b>{t("资料查询")}</b><span>{t("来源应用")}</span></div>
+<div class="track"></div>
+<div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3v18M20 3v18M12 3v18"/><path fill="#142f57" d="M2 6h4v5H2zm8 7h4v5h-4zm8-8h4v5h-4z"/></svg><b>{t("本机代理")}</b><span>SOCKS5</span></div>
+<div class="track"></div>
+<div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><b>{t("资料库")}</b><span>example.org</span></div>
+</div><div class="summary">{t("资料查询通过本机代理访问资料库，其他应用不受影响。")}</div></div>
+</section>
+<section id="install"><div class="section" style="padding:0"><div class="eyebrow">{t("安装指南")}</div>
+<h2>{t("在你的电脑上使用 AppLane")}</h2>
+<p class="copy">{t("使用代理分流前，请先准备自己的代理服务器。")}</p>
+<div class="options">
+<article id="macOption" class="os active"><h3><svg width="26" height="26"><use href="#apple"/></svg>macOS</h3><em>{t("macOS 14 或更高版本")}</em><p>{t("从 Mac App Store 安装。首次开启分流时，按系统提示允许网络扩展。商店可用性因地区而异。")}</p>
+<a class="action" id="macLink" href="https://apps.apple.com/us/app/applane/id6811481524?mt=12">{t("在 Mac App Store 下载")} <svg width="15" height="15"><use href="#arrow"/></svg></a></article>
+<article id="winOption" class="os"><h3><svg width="24" height="24"><use href="#win"/></svg>Windows</h3><em>{t("Windows 10（1903 及以上）或 Windows 11 · x64")}</em><p>{t("安装时，请允许管理员权限以安装后台服务和驱动。完成后打开 AppLane，添加应用并开启分流。")}</p>
+<a class="more" href="#top" id="showWin">{t("查看 Windows 看板")} <svg width="14" height="14"><use href="#arrow"/></svg></a></article>
+</div></div></section>
+<section class="section" id="help"><div class="eyebrow">{t("常见问题")}</div>
+<h2>{t("开始之前")}</h2>
+<details open><summary>{t("AppLane 提供代理服务器吗？")}</summary><p>{t("需要你自行提供代理。添加已有的代理地址后，可以按应用、目标地址和端口设置使用条件。")}</p></details>
+<details><summary>{t("没有添加的应用也会走代理吗？")}</summary><p>{t("空配置不会接管流量。只为选中的应用设置分流时，其他应用继续沿用系统网络，包括系统已有的网络设置。")}</p></details>
+<details><summary>{t("怎么确认规则已经生效？")}</summary><p>{t("开启分流后，用目标应用发起新连接。在看板点选应用查看高亮路径，也可以打开「连接」核对目标和命中规则。")}</p></details>
+<details><summary>{t("Mac 和 Windows 安装时有什么区别？")}</summary><p>{t("Mac 需要允许网络扩展。Windows 需要以管理员权限安装后台服务和驱动。可参阅")} <a href={localePath(lang, 'guide/')}>{t("使用指南")}</a>{t("，或")}<a href="#install">{t("查看两端安装要求")}</a>。</p></details>
+</section>
+</main><footer id="contact"><span>© 2026 szlab · AppLane</span>
+<a href={localePath(lang, 'privacy/')}>{t("隐私政策")}</a>
+<a href="#help">{t("常见问题")}</a>
+<a href="mailto:szlab.ai@outlook.com">{t("邮件支持")}</a>
+<a href="https://t.me/sz_lab">{t("Telegram 群组")}</a></footer>
+<dialog aria-label={t("看板大图")}><button>{t("关闭 ×")}</button><img alt={t("看板大图")}></dialog>
+
+<script is:inline>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const ribbon=$('#ribbon');
+let wave='<defs><linearGradient id="sea"><stop stop-color="#03dcff"/><stop offset=".66" stop-color="#4797ff"/><stop offset="1" stop-color="#354eff" stop-opacity="0"/></linearGradient><linearGradient id="lav"><stop stop-color="#c893ff"/><stop offset=".55" stop-color="#756bff"/><stop offset="1" stop-color="#477bff" stop-opacity="0"/></linearGradient></defs>';
+for(let side=0;side<2;side++){
+wave+='<g transform="'+(side?'translate(1440 13) scale(-1 1)':'translate(0 0)')+'">';
+for(let i=0;i<41;i++){
+ const k=i/40,y=side?30+185*k:45+173*k;
+ const p='M -20 '+y+' C 143 '+(y+64+90*k)+' 210 '+(420-k*218)+' 374 '+(294-19*k)+' S 630 399 760 370';
+ wave+='<path d="'+p+'" stroke="url(#'+(side?'lav':'sea')+')" fill="none" stroke-width="'+(i%13===2?1.55:.85)+'" opacity="'+(i%13===2?.72:.17+.24*k)+'"/>';
+ if(i%8===1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)wave+='<circle r="2.3" fill="#ddf7ff" opacity=".85"><animateMotion path="'+p+'" dur="'+(5+i%3)+'s" begin="-'+(i*.31+side)+'s" repeatCount="indefinite"/></circle>'
+}wave+='</g>'}
+ribbon.innerHTML=wave;
+const en = document.documentElement.lang === 'en';
+const store = $('#macLink').href;
+function select(os) {
+  const win = os === 'win';
+  all('[data-os]').forEach(button => button.setAttribute('aria-pressed', button.dataset.os === os));
+  $('#macShot').hidden = win;
+  $('#winShot').hidden = !win;
+  $('#get span').textContent = en ? (win ? 'Windows setup' : 'Mac App Store') : (win ? 'Windows 安装说明' : '在 Mac App Store 下载');
+  $('#get').dataset.short = win ? (en ? 'Setup' : '安装说明') : 'App Store';
+  $('#get').href = win ? '#install' : store;
+  $('#get svg').style.transform = win ? 'rotate(135deg)' : '';
+  $('.caption').textContent = (win ? 'Windows' : 'macOS') + (en ? ' dashboard · Sample data · Click to enlarge' : ' 看板 · 示例数据 · 点击放大');
+  $('.frame').setAttribute('aria-label', en ? (win ? 'Enlarge Windows dashboard' : 'Enlarge macOS dashboard') : (win ? '放大 Windows 看板' : '放大 macOS 看板'));
+  $('#macOption').classList.toggle('active', !win);
+  $('#winOption').classList.toggle('active', win);
+  all('.languages a').forEach(link => {
+    const url = new URL(link.href);
+    url.searchParams.set('platform', os);
+    link.href = url.href;
+  });
+}
+all('[data-os]').forEach(button => button.onclick = () => select(button.dataset.os));
+const platform = new URLSearchParams(location.search).get('platform');
+select(platform === 'win' || (platform !== 'mac' && /Windows NT/i.test(navigator.userAgent)) ? 'win' : 'mac');
+$('#showWin').onclick = () => select('win');
+
+const dialog = $('dialog');
+$('.frame').onclick = () => {
+  $('dialog img').src = $('.frame img:not([hidden])').src;
+  dialog.showModal();
+  dialog.scrollTo(0, 0);
+};
+$('dialog button').onclick = () => dialog.close();
+
+const routes = JSON.parse($('.picks').dataset.routes);
+all('.picks button').forEach((button, i) => button.onclick = () => {
+  all('.picks button').forEach(other => other.setAttribute('aria-pressed', other === button));
+  all('.dot b,.dot:not(:first-child) span,.summary').forEach((el, j) => el.textContent = routes[i][j]);
+});
+</script>

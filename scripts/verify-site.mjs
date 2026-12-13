@@ -58,8 +58,12 @@ for (const directory of ['src', 'public']) {
   for (const file of filesUnder(join(root, directory))) {
     if (!['.astro', '.ts', '.css', '.txt', '.md'].includes(extname(file))) continue;
     const source = readFileSync(file, 'utf8');
+    // Allow the two localized titles of the official community group.
+    const reviewed = /[/\\]landing\.ts$|[/\\]Landing\.astro$/.test(file)
+      ? source.replaceAll('Telegram 群组', '').replaceAll('Telegram group', '')
+      : source;
     for (const forbidden of ['Porthole', 'Telegram', 'BaoLianDeng', 'CLOUDFLARE_WEB_ANALYTICS_TOKEN']) {
-      if (source.includes(forbidden)) errors.push(`${relative(root, file)} contains ${forbidden}`);
+      if (reviewed.includes(forbidden)) errors.push(`${relative(root, file)} contains ${forbidden}`);
     }
     for (const placeholder of ['In development', '开发中', 'release is being prepared', '准备 App Store 发布', 'screenshots are coming', '截图将在下一步加入', 'still in development']) {
       if (source.includes(placeholder)) errors.push(`${relative(root, file)} contains release placeholder: ${placeholder}`);
@@ -76,6 +80,35 @@ for (const page of ['en/privacy/index.html', 'zh/privacy/index.html']) {
   const html = readFileSync(join(dist, page), 'utf8');
   for (const disclosure of ['Cloudflare', 'Google', 'DNS-over-HTTPS']) {
     if (!html.includes(disclosure)) errors.push(`${page} is missing proxy DNS disclosure: ${disclosure}`);
+  }
+}
+
+for (const locale of ['en', 'zh']) {
+  for (const route of ['', 'guide/', 'support/', 'privacy/']) {
+    const page = locale + '/' + route + 'index.html';
+    if (!existsSync(join(dist, page))) continue;
+    const html = readFileSync(join(dist, page), 'utf8');
+    const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    const expected = ['macOS', 'Windows'];
+    if (route === 'privacy/') expected.push('%APPDATA%', 'AppLane/endpoint/', 'DNS-over-TCP', 'GitHub Pages', 'com.szlab.AppLane.proxy-credentials');
+    if (route === 'support/') expected.push('id="windows"', 'AppLaneService', 'WinDivert');
+    if (route === 'guide/') expected.push('Ctrl+Z', 'Command-Z');
+    for (const term of expected) {
+      if (!main.includes(term)) errors.push(page + ' missing platform detail: ' + term);
+    }
+    for (const lang of ['en', 'zh']) {
+      if (!html.includes('href="/applane-site/' + lang + '/' + route + '"')) errors.push(page + ' has no matching ' + lang + ' link');
+    }
+    if (!route) {
+      for (const part of ['dashboard-mac.webp', 'dashboard-win.webp', 'data-os="win"', 'data-os="mac"', 'https://t.me/sz_lab', 'id6811481524', 'id="demo"']) {
+        if (!html.includes(part)) errors.push(page + ' missing homepage element: ' + part);
+      }
+      const data = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s);
+      const os = data ? JSON.parse(data[1]).operatingSystem : [];
+      if (!Array.isArray(os) || !['macOS', 'Windows'].every(name => os.some(version => version.startsWith(name)))) {
+        errors.push(page + ' must declare both platforms in structured data');
+      }
+    }
   }
 }
 

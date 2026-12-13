@@ -1,6 +1,6 @@
 ---
 import AppIcon from './AppIcon.astro';
-import { getText } from '../i18n/utils';
+import { getText, localePath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const t = getText(lang);
@@ -11,7 +11,7 @@ const screenshot = `${base}screenshots/${lang === 'zh' ? 'zh' : 'en'}/hero.webp`
   <div class="hero-copy">
     <p class="eyebrow">{t('hero.eyebrow')}</p><AppIcon class="hero-icon" /><h1>{t('hero.title')}</h1>
     <p class="hero-description">{t('hero.description')}</p>
-    <div class="hero-actions"><a class="button primary" href="https://apps.apple.com/us/app/applane/id6811481524?mt=12">{t('download.label')}</a><a class="button secondary" href="#routing">{t('hero.primary')}</a></div>
+    <div class="hero-actions"><a class="button primary" href="https://apps.apple.com/us/app/applane/id6811481524?mt=12">{t('download.label')}</a><a class="button secondary" href={localePath(lang, 'support/') + '#windows'}>{t('hero.primary')}</a></div>
     <div class="release-note"><span>{t('hero.status')}</span><p>{t('hero.statusNote')}</p></div>
   </div>
   <figure class="preview-frame">

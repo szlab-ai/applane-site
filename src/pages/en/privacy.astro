@@ -1,15 +1,46 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro'; import Prose from '../../components/Prose.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Prose from '../../components/Prose.astro';
 ---
-<BaseLayout title="Privacy Policy — AppLane" description="How AppLane handles local configuration, proxy credentials, connection records, diagnostics, exports, and traffic sent through user-selected proxies." lang="en" page="privacy">
-  <Prose title="Privacy Policy" eyebrow="AppLane"><p class="meta">Last updated: September 15, 2026</p>
-    <h2>Overview</h2><p>AppLane is a macOS network-routing utility. It does not require an account and contains no advertising, analytics, tracking, telemetry, or developer-operated data collection service.</p>
-    <h2>Data stored on your Mac</h2><p>AppLane stores its configuration on your Mac. This can include selected applications, routing rules, proxy server addresses, and security-scoped file permissions used to identify applications. Proxy usernames and passwords are stored in the macOS Keychain with a device-only accessibility class.</p><p>While the Network Extension is running, it keeps up to 200 recent connection records in memory. A record can include an application's signing identifier, destination host and port, route, state, byte counts, start time, and an error description. AppLane does not send these records to the developer.</p>
-    <h2>Network traffic and diagnostics</h2><p>When routing is enabled, traffic matching your rules is sent through the proxy server or chain you selected. The proxy operator and destination service may process that traffic under their own privacy policies. Optional connection, website, and UDP checks contact the target you enter through the selected proxy. These operations provide the network function you request and do not send data to an AppLane service.</p>
-    <h2>Optional proxy DNS</h2><p>When you select Automatic DNS for a managed application with a proxy route, or select All Through Proxy, AppLane may send DNS questions through your selected SOCKS5 proxy to the Cloudflare or Google DNS-over-HTTPS resolver you choose. A DNS question contains the requested domain name, record type, and protocol metadata needed to return an answer. Your proxy operator and the selected resolver may process the connection or query under their own privacy policies.</p><p>AppLane does not add an account identifier, device identifier, analytics field, or advertising identifier to these requests. It does not send DNS questions to the AppLane developer or write them to its application log. DNS response mappings may be kept temporarily in Network Extension memory so later connections can use the requested hostname; they expire with DNS timing rules and are cleared when relevant network or configuration state changes. Local and company domains protected by Automatic mode continue to use their existing system resolver path.</p>
-    <h2>Configuration export</h2><p>Exports happen only when you request them. An exported file excludes proxy usernames and passwords, credential references, local application paths, and file-access bookmarks. It can still contain application identifiers, routing rules, and proxy addresses, so review it before sharing.</p>
-    <h2>Retention and deletion</h2><p>You can remove applications, rules, proxies, chains, and profiles in AppLane. Credentials created in the current session are removed after they are no longer referenced by configuration or undo history. Older or unknown AppLane Keychain entries are not swept automatically. Search for <code>com.szlab.AppLane.proxy-credentials</code> in Keychain Access to remove remaining items. Removing AppLane itself may leave sandbox data and Keychain entries on your Mac; remove those items separately to erase all local AppLane data.</p>
-    <h2>Changes</h2><p>If this policy changes, the new version and date will appear on this page.</p>
-    <h2>Contact</h2><p>Questions about privacy: <a href="mailto:szlab.ai@outlook.com">szlab.ai@outlook.com</a>.</p>
+<BaseLayout title="Privacy Policy — AppLane" description="How AppLane for macOS and Windows stores settings and credentials and handles proxy traffic, DNS, diagnostics, and update checks." lang="en" page="privacy">
+  <Prose title="Privacy Policy" eyebrow="AppLane">
+    <p class="meta">Last updated December 13, 2026</p>
+    <h2>Overview</h2>
+    <p>AppLane routes network connections by app on macOS and Windows. It requires no account, contains no ads, and does not send usage analytics, tracking data, or connection records to the developer.</p>
+
+    <h2>Data stored on your device</h2>
+    <p>AppLane stores selected apps, routing rules, proxy addresses, and preferences locally. Your operating system stores proxy usernames and passwords.</p>
+    <ul>
+      <li><strong>macOS</strong> stores settings in the app sandbox. App information may include signing identifiers and security-scoped file bookmarks. Proxy credentials use device-only access in Keychain.</li>
+      <li><strong>Windows</strong> normally stores settings, a last-known-good configuration backup, preferences, an installed app cache, and logs in <code>%APPDATA%\AppLane</code>. App information may include executable paths and signing information. Proxy credentials are stored in Windows Credential Manager.</li>
+    </ul>
+    <p>While routing, the macOS Network Extension and the Windows background service each keep up to 200 recent connection records in memory. These may include app identifiers, destination hosts and ports, routes, status, traffic counts, times, and errors. This limit applies only to connection records. Both platforms also save local application logs for troubleshooting.</p>
+
+    <h2>Network traffic and diagnostics</h2>
+    <p>Connections assigned to a proxy or chain pass through the servers you select. System routes follow your existing network settings. Proxy operators and destination services may process traffic under their own privacy policies.</p>
+    <p>Local proxy detection checks ports on your computer and may contact a test destination through a candidate proxy. Optional connection, website, UDP, and DNS checks may contact test servers or resolvers. AppLane does not automatically send the results to the developer.</p>
+
+    <h2>Domain name resolution (DNS)</h2>
+    <p>System DNS uses the resolver configured on your device. With proxy DNS, queries may go through your proxy to Cloudflare or Google. Queries include the domain name, record type, and necessary protocol information. Proxy operators and resolvers may process this data under their own policies.</p>
+    <ul>
+      <li><strong>macOS</strong> can send eligible queries through SOCKS5 using DNS-over-HTTPS in Automatic or All Through Proxy mode. Protected local and company domains use the system resolver in Automatic mode. The Network Extension may temporarily cache domain mappings in memory until they expire or relevant network or configuration changes clear them. AppLane does not write these DNS questions to its application log.</li>
+      <li><strong>Windows</strong> can use DNS-over-TCP through the proxy. If a query fails and the SOCKS5 proxy is reachable, the service may retry using DNS-over-HTTPS. If proxy resolution is unavailable, a query may fall back to the original system resolver, which may then receive the domain name.</li>
+    </ul>
+    <p>AppLane does not add account, device, or advertising identifiers to DNS requests or send those requests to the developer.</p>
+
+    <h2>Update checks</h2>
+    <p>The Mac App Store handles updates for its version. When you check for updates on Windows, AppLane requests release information from a feed hosted by default on GitHub Pages and compares versions locally. Downloading an installer contacts the file host. These services can receive standard request information such as your IP address.</p>
+
+    <h2>Exporting and sharing</h2>
+    <p>Configuration exports omit proxy usernames, passwords, credential references, app paths, and file-access bookmarks. They may still include app identifiers, rules, and proxy addresses. Diagnostic reports may also include connection details, logs, errors, and service status. AppLane exports files only at your request. Review them and remove sensitive details before sharing.</p>
+
+    <h2>Retention and deletion</h2>
+    <p>You can remove app entries, rules, proxies, chains, and profiles and clear logs in AppLane. Uninstalling may leave local data behind. Delete any exports you saved separately.</p>
+    <ul>
+      <li><strong>macOS</strong> — AppLane removes credentials created in the current session once profiles and undo history no longer reference them. Older or unknown entries are not removed in bulk. In Keychain Access, search for <code>com.szlab.AppLane.proxy-credentials</code> and review remaining entries before removing them. Check the app sandbox for remaining data as well.</li>
+      <li><strong>Windows</strong> — AppLane attempts to remove credentials created in the current session once profiles and undo or redo history no longer reference them. Check the AppLane folder above for settings, backups, cached data, and logs after uninstalling. In Credential Manager, open Windows Credentials and look for generic credentials starting with <code>AppLane/endpoint/</code>. Remove only entries you no longer need.</li>
+    </ul>
+    <h2>Changes and contact</h2>
+    <p>We will post policy changes and the revised date here. For privacy questions, email <a href="mailto:szlab.ai@outlook.com">szlab.ai@outlook.com</a>.</p>
   </Prose>
 </BaseLayout>

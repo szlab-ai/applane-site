@@ -1,6 +1,6 @@
 # AppLane
 
-Official bilingual product site for **AppLane**, a macOS application-routing utility.
+Official bilingual product site for **AppLane**, a per-app routing utility for macOS and Windows.
 
 - [English](https://szlab-ai.github.io/applane-site/en/)
 - [简体中文](https://szlab-ai.github.io/applane-site/zh/)
@@ -21,6 +21,6 @@ The Astro site builds to `dist/` and is configured for the `/applane-site/` GitH
 
 ## Deployment
 
-Pushes to `main` trigger the GitHub Pages workflow. The homepage uses verified AppLane screenshots for both supported languages. The first release contains no analytics, cookies, advertising, or third-party runtime scripts.
+Pushes to `main` trigger the GitHub Pages workflow. The homepage includes macOS and Windows dashboard screenshots with simulated data in each language. The platform switch preserves the selected platform across language changes. The Mac link opens the App Store and the Windows link opens setup instructions. The site uses no analytics, cookies, advertising, or third-party runtime scripts.
 
 Contact: **szlab.ai@outlook.com**

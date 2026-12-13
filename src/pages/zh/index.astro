@@ -1,5 +1,8 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro'; import Hero from '../../components/Hero.astro'; import Showcase from '../../components/Showcase.astro'; import RouteMap from '../../components/RouteMap.astro'; import Capabilities from '../../components/Capabilities.astro'; import PrivacyCallout from '../../components/PrivacyCallout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Landing from '../../components/Landing.astro';
 const lang = 'zh';
 ---
-<BaseLayout title="AppLane — macOS 应用级网络分流" description="为选中的 Mac 应用分别选择 SOCKS、HTTP CONNECT、代理链、系统网络或阻止规则，并看清每个连接的实际命中结果。" lang={lang} page="home"><Hero lang={lang}/><Showcase lang={lang}/><RouteMap lang={lang}/><Capabilities lang={lang}/><PrivacyCallout lang={lang}/></BaseLayout>
+<BaseLayout title="AppLane — macOS 与 Windows 应用分流" description="在 macOS 和 Windows 上按应用、目标和端口分流，选择代理、代理链、沿用系统网络或阻止连接，查看实际命中规则。" lang={lang} page="home">
+  <Landing lang={lang} />
+</BaseLayout>
